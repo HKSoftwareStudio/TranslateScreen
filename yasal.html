@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yasal</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="stil.css"></head><body>
+<script src="ayarlar.js"></script><script src="yasal.js"></script><script src="ortak.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("s");
+const y = Object.hasOwn(YASAL, id) ? YASAL[id] : YASAL.gizlilik;
+document.title = y.baslik + " · " + A.genel.uygulamaAdi;
+document.body.innerHTML = `<header><div class="kap">${marka()}<a href="index.html">Ana sayfa</a></div></header>
+<main class="kap yasal"><h1 style="font-size:32px">${k(y.baslik)}</h1>${y.taslak ? '<div class="uyari">Taslak metin. Henüz hukuki olarak kesinleşmemiştir.</div>' : ""}
+${y.maddeler.map(([b, m]) => `<h2>${k(b)}</h2><p>${k(m)}</p>`).join("")}</main>${altBilgi()}`;
+</script></body></html>

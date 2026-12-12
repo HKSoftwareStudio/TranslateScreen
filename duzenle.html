@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Site düzenleyici</title><link rel="stylesheet" href="stil.css">
+<style>main{max-width:820px;padding-block:24px 60px}label{display:block;margin:10px 0;font-size:13px;color:var(--yaziSoluk)}
+input[type=text],textarea{width:100%;background:var(--kenar);color:var(--yazi);border:1px solid var(--cerceve);border-radius:8px;padding:8px;font:14px inherit}
+input[type=color]{display:block;width:90px;height:34px}fieldset{border:1px solid var(--cerceve);border-radius:10px;margin:10px 0;padding:6px 14px}
+.k{background:none;border:1px solid var(--cerceve);color:var(--yazi);border-radius:8px;padding:3px 10px;margin:4px 6px 4px 0;cursor:pointer}
+.ust{position:sticky;top:0;background:var(--arkaPlan);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap}</style></head><body>
+<main class="kap"><h1 style="font-size:28px">Site düzenleyici</h1>
+<p>Değiştirin, önizleyin, sonra indirdiğiniz <b>ayarlar.js</b> dosyasını eskisinin üzerine kopyalayın. İndirmeden kapatırsanız değişiklik kaybolur.</p>
+<div class="ust"><button class="btn ikinci" id="on">Önizle</button><button class="btn" id="indir">ayarlar.js indir</button></div><div id="form"></div></main>
+<script src="ayarlar.js"></script>
+<script>
+const A = JSON.parse(JSON.stringify(window.AYAR));
+for (const [a, v] of Object.entries(A.renkler)) document.documentElement.style.setProperty("--" + a, v);
+const AD = {kilavuz:"Nasıl kullanılır",altNot:"En alttaki uyarı",instagramLogo:"Instagram logo dosyası (boş = basit simge)",genel:"Genel bilgiler",renkler:"Renkler",bolumler:"Bölümleri göster / gizle",menu:"Üst menü",giris:"Giriş alanı",demo:"Örnek ekran",adimlar:"Adımlar",ozellikler:"Özellikler",motorlar:"Motorlar",gizlilik:"Gizlilik",konsol:"Konsol",planlar:"Planlar ve fiyatlar",sss:"SSS",hakkinda:"Hakkında",destek:"Destek",kapanis:"Kapanış",satisSekli:"Satış şekli (magaza veya web)",magazaLinki:"Store uygulama linki (https://...)",link:"Ödeme linki (https://...)",goster:"Göster",oneCikan:"Öne çıkar",magaza:"Store planları",web:"Web planları"};
+let degisti = false;
+const el = (t, o = {}) => Object.assign(document.createElement(t), o);
+function alan(ust, anahtar, kap) {
+  const v = ust[anahtar], ad = AD[anahtar] || (typeof anahtar === "number" ? "#" + (anahtar + 1) : anahtar);
+  if (v && typeof v === "object") {
+    const d = el("details"); d.append(el("summary", {textContent: ad})); kap.append(d);
+    const ic = el("div"); d.append(ic);
+    const ciz = () => {
+      ic.replaceChildren();
+      Object.keys(v).forEach(a => {
+        const f = el("fieldset"); ic.append(f);
+        alan(v, Array.isArray(v) ? +a : a, f);
+        if (Array.isArray(v)) {
+          const i = +a;
+          const b = (y, fn) => f.append(el("button", {className: "k", textContent: y, onclick: () => { fn(); degisti = true; ciz(); }}));
+          if (i > 0) b("Yukarı taşı", () => v.splice(i - 1, 0, v.splice(i, 1)[0]));
+          if (v.length > 1) b("Sil", () => v.splice(i, 1));
+        }
+      });
+      if (Array.isArray(v)) ic.append(el("button", {className: "k", textContent: "+ Ekle", onclick: () => { v.push(JSON.parse(JSON.stringify(v[v.length - 1] ?? ""))); degisti = true; ciz(); }}));
+    };
+    ciz(); return;
+  }
+  const l = el("label", {textContent: ad + " "});
+  let g;
+  if (typeof v === "boolean") g = el("input", {type: "checkbox", checked: v});
+  else if (/^#[0-9a-f]{6}$/i.test(v)) g = el("input", {type: "color", value: v});
+  else if (v.length > 60) g = el("textarea", {rows: 3, value: v});
+  else g = el("input", {type: "text", value: v});
+  g.oninput = () => { ust[anahtar] = g.type === "checkbox" ? g.checked : g.value; degisti = true; };
+  l.append(g); kap.append(l);
+}
+Object.keys(A).forEach(a => alan(A, a, document.getElementById("form")));
+document.getElementById("on").onclick = () => {
+  try { localStorage.setItem("ts_onizleme", JSON.stringify(A)); window.open("index.html?onizleme"); }
+  catch (e) { alert("Bu tarayıcıda önizleme açılamadı. Dosyayı indirip siteyi yenileyin."); }
+};
+document.getElementById("indir").onclick = () => {
+  const a = el("a", {href: URL.createObjectURL(new Blob(["window.AYAR = " + JSON.stringify(A, null, 2) + ";\n"], {type: "text/javascript"})), download: "ayarlar.js"});
+  a.click(); degisti = false;
+};
+onbeforeunload = e => { if (degisti) e.preventDefault(); };
+</script></body></html>

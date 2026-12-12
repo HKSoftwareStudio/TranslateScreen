@@ -1,0 +1,21 @@
+TRANSLATE SCREEN WEB SİTESİ
+
+AÇMAK:      index.html dosyasına çift tıklayın.
+DÜZENLEMEK: duzenle.html > değiştirin > "ayarlar.js indir" > bu klasördeki ayarlar.js'in üzerine kopyalayın.
+            Yasal metinler: yasal.js (Not Defteri ile).
+YAYINLAMAK: Klasörü statik barındırmaya yükleyin (Netlify, Cloudflare Pages, GitHub Pages vb.).
+            duzenle.html ve BENI-OKU.txt dosyalarını YÜKLEMEYİN.
+
+YAYINDAN ÖNCE
+[ ] Microsoft Store uygulama linkini girin (boşken düğmeler "Yakında" görünür).
+[ ] 299,99 TL ve 1 günlük denemenin Partner Center'da gerçekten böyle olduğunu kontrol edin.
+[ ] yasal.js içindeki [KÖŞELİ] alanları doldurun, hukukçuya kontrol ettirin, taslak: false yapın.
+
+İLERİDE WEB'DEN SATIŞ
+1. Ödeme sağlayıcısında (ör. Polar veya Paddle) hesap ve 5 ürün oluşturun, lisans anahtarını açın.
+2. Her planın ödeme linkini düzenleyiciye yapıştırın, örnek fiyatları ve "Örnek fiyat" rozetini değiştirin.
+3. Satış şeklini "web" yapın.
+4. ÖNEMLİ: Uygulama şu an yalnızca Microsoft Store lisansını tanıyor (tscreen/licensing.py).
+   Web'den ödeyen kişinin Premium'u AÇILMAZ. Satışı açmadan önce uygulamaya lisans anahtarı
+   doğrulaması eklenmeli ve Store sürümünde dış ödeme ile ilgili Microsoft kuralları kontrol edilmeli.
+5. Vergi/şahıs şirketi durumunu bir mali müşavire danışın.
