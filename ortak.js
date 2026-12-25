@@ -20,3 +20,9 @@ const instaSimgesi = () => A.genel.instagramLogo ? `<img class="simge" src="${k(
   : simge('<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>');
 const altBilgi = () => `<footer><div class="kap">${A.altNot?.goster ? `<p class="altNot"><b>${k(A.altNot.baslik)}</b> ${k(A.altNot.metin)}</p>` : ""}${Object.entries(window.YASAL || {}).map(([id, y]) =>
   `<a href="yasal.html?s=${id}">${k(y.baslik)}</a>`).join("")}<p>© ${new Date().getFullYear()} ${k(A.genel.gelistirici)} · <a href="mailto:${k(A.genel.eposta)}">${k(A.genel.eposta)}</a></p></div></footer>`;
+
+/* Ziyaretçi istatistiği: Cloudflare Web Analytics (çerezsiz). Kod boşsa hiçbir şey yüklenmez. */
+if (/^[a-f0-9]{32}$/i.test(A.analiz?.cloudflareKodu || "")) {
+  const b = document.createElement("script"); b.defer = true; b.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  b.dataset.cfBeacon = JSON.stringify({ token: A.analiz.cloudflareKodu }); document.head.append(b);
+}

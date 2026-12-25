@@ -6,7 +6,7 @@ window.YASAL = {
     ["Çeviri sağlayıcıları", "Çevrimdışı motorda metin cihazınızdan çıkmaz. ChatGPT, Gemini veya DeepL seçilirse okunan metin ilgili sağlayıcıya iletilir. API anahtarınız cihazınızda saklanır."],
     ["Geçmiş", "Çeviri geçmişi yalnızca cihazınızda tutulur, 30 gün sonra silinir."],
     ["Ödemeler", "Store aboneliğinde ödemeyi Microsoft yürütür. [Web satışı açılırsa ödeme sağlayıcısının adını ve işlenen verileri yazın.]"],
-    ["Web sitesi", "[Barındırma sağlayıcısının tuttuğu erişim kayıtlarını yazın.]"] ] },
+    ["Web sitesi ve istatistik", "Site ziyaretlerini saymak için Cloudflare Web Analytics kullanılır. [Cloudflare'in çerez kullanmadığını ve kişisel veri toplamadığını resmi belgesinden doğrulayıp yazın.] Barındırma sağlayıcısı erişim kayıtlarını tutabilir. [Süreyi yazın.]"] ] },
   kvkk: { baslik: "KVKK Aydınlatma Metni", taslak: true, maddeler: [
     ["Veri sorumlusu", "[Ad Soyad / Unvan, adres]"], ["İşlenen veriler ve amaç", "[Destek e-postaları, satın alma kayıtları ve amaçları]"],
     ["Hukuki sebep ve aktarım", "[Hukuki sebep, yurt dışı aktarım yapılan sağlayıcılar]"], ["Haklarınız", "KVKK 11. madde kapsamındaki talepleriniz için iletişim e-postasına yazabilirsiniz."] ] },

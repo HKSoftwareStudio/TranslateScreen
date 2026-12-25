@@ -1,0 +1,21 @@
+:root{--a:#0b1020;--k:#141b34;--c:#27315c;--y:#e8eefc;--s:#9aa8d0;--v:#5cc8ff;--b:#2f8cff;--h:#ff6b6b;--ok:#46d39a}
+*{box-sizing:border-box}body{margin:0;background:var(--a);color:var(--y);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;padding:10px 18px;background:var(--k);border-bottom:1px solid var(--c)}
+header b{margin-right:auto}#durum{color:var(--s);font-size:13px}a{color:var(--v)}
+main{max-width:920px;margin:auto;padding:18px}
+.kart{background:var(--k);border:1px solid var(--c);border-radius:12px;padding:16px 18px;margin:12px 0}
+button,.btn{background:var(--b);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 14px inherit;cursor:pointer}
+button.ikinci{background:transparent;border:1px solid var(--c);color:var(--y)}button.tehlike{background:transparent;border:1px solid var(--h);color:var(--h)}
+button:disabled{opacity:.5;cursor:wait}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;background:var(--a);color:var(--y);border:1px solid var(--c);border-radius:8px;padding:8px;font:inherit}
+input[type=color]{width:60px;height:34px;background:none;border:0}input[type=checkbox]{width:20px;height:20px}
+label.alan{display:grid;grid-template-columns:210px 1fr;gap:10px;align-items:start;padding:6px 0}label.alan>span{color:var(--s);padding-top:7px;font-size:14px}
+.sekmeler{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;position:sticky;top:46px;background:var(--a);z-index:4;padding-top:8px}
+.sekmeler button{white-space:nowrap;background:var(--k);border:1px solid var(--c)}.sekmeler button.secili{background:var(--b);border-color:var(--b)}
+details{background:var(--k);border:1px solid var(--c);border-radius:10px;margin:8px 0}details>summary{cursor:pointer;padding:10px 14px;font-weight:600}details>div{padding:2px 14px 12px}
+.arac{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.arac button{padding:4px 10px;font-weight:500}
+.alt{position:sticky;bottom:0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 18px;background:var(--k);border-top:1px solid var(--c)}
+.mesaj{padding:10px 14px;border-radius:8px;margin:10px 0}.mesaj.ok{background:#12372c;color:var(--ok)}.mesaj.hata{background:#3a1b24;color:var(--h)}
+.resim{display:flex;gap:8px;align-items:center}.resim img{height:34px;max-width:60px;object-fit:contain;background:#000}
+small{color:var(--s)}
+@media(max-width:700px){label.alan{grid-template-columns:1fr}label.alan>span{padding-top:0}}

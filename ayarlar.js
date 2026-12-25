@@ -433,5 +433,8 @@ window.AYAR = {
         "metin": "Altyazı Görünümü sayfasından yazı boyutu ve renkleri, Metin Yakalama sayfasından okuma davranışını değiştirin."
       }
     ]
+  },
+  "analiz": {
+    "cloudflareKodu": ""
   }
 };
