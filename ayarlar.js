@@ -267,10 +267,10 @@ window.AYAR = {
       {
         "goster": true,
         "ad": "Premium Yıllık",
-        "fiyat": "299,99 TL",
-        "donem": "/ yıl",
+        "fiyat": "98,75 TL",
+        "donem": "/ aylık",
         "eskiFiyat": "",
-        "rozet": "1 gün ücretsiz deneme",
+        "rozet": "7 gün ücretsiz deneme",
         "buton": "Store'da abone ol",
         "link": "",
         "oneCikan": true
