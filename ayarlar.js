@@ -6,7 +6,7 @@ window.AYAR = {
     "gelistirici": "hksoftwarestudio",
     "eposta": "hksoftware.support@gmail.com",
     "logo": "logo.png",
-    "magazaLinki": "",
+    "magazaLinki": "https://apps.microsoft.com/detail/9N99R2GVBVV0",
     "indirButonu": "Microsoft Store'dan indir",
     "yakindaYazisi": "Yakında",
     "instagram": "translatescreen",
