@@ -490,6 +490,10 @@ window.AYAR = {
         "cevap": "Seçtiğiniz ekran bölgesindeki yazıyı okuyup çevirisini altyazı olarak gösteren bir Windows uygulamasıdır."
       },
       {
+        "soru": "Oyunda altyazı veya çeviri görünmüyor, ne yapmalıyım?",
+        "cevap": "Oyunu tam ekranda (Fullscreen) değil, çerçevesiz pencere (Borderless Windowed) modunda çalıştırın."
+      },
+      {
         "soru": "Hangi sistemlerde çalışır?",
         "cevap": "Windows 10 (2004 ve üzeri) ve Windows 11. Telefon, Mac veya TV sürümü yoktur."
       },
@@ -549,7 +553,7 @@ window.AYAR = {
     "metin": "Temsili sahneler. Bir sahneye tıklayınca yukarıdaki büyük ekranda açılır."
   },
   "altNot": {
-    "goster": true,
+    "goster": false,
     "baslik": "Önemli:",
     "metin": "Oyunu veya videoyu tam ekranda (Fullscreen) değil, çerçevesiz pencere (Borderless Windowed) modunda çalıştırın."
   },

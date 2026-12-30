@@ -18,9 +18,9 @@ document.body.innerHTML = `<header><div class="kap">${marka()}<nav>${Object.entr
 <div class="sosyal">${A.genel.instagram ? `<a href="https://www.instagram.com/${encodeURIComponent(A.genel.instagram)}" target="_blank" rel="noopener">${instaSimgesi()}Instagram</a>` : ""}<a href="mailto:${k(A.genel.eposta)}">${postaSimgesi()}E-posta</a></div>${dugme("İndir", A.genel.magazaLinki)}</div></header>
 <main class="kap basvuru"><h1 style="font-size:32px">${k(Bv.baslik)}</h1><p>${k(Bv.altBaslik)}</p>
 <form class="kart form" id="form">
-<label><span class="et">${instaSimgesi()}Instagram kullanıcı adınız <button type="button" class="soru" data-not="notIg" aria-label="Bilgi">${unlem}</button></span><input name="instagram" maxlength="40" placeholder="@kullaniciadi"></label>
+<label><span class="et">${instaSimgesi()}Instagram kullanıcı adınız <button type="button" class="soru" data-not="notIg" aria-label="Bilgi">${unlem}</button></span><input name="instagram" maxlength="40" placeholder="@kullaniciadi" required></label>
 <div class="yardim" id="notIg" hidden>${k(Bv.instagramNotu)}</div>
-<label><span class="et">${yt}YouTube kullanıcı adınız <button type="button" class="soru" data-not="notYt" aria-label="Bilgi">${unlem}</button></span><input name="youtube" maxlength="80" placeholder="@kullaniciadi"></label>
+<label><span class="et">${yt}YouTube kullanıcı adınız <button type="button" class="soru" data-not="notYt" aria-label="Bilgi">${unlem}</button></span><input name="youtube" maxlength="80" placeholder="@kullaniciadi" required></label>
 <div class="yardim" id="notYt" hidden>${k(Bv.youtubeNotu)}</div>
 <label><span class="et">${postaSimgesi()}Gmail adresiniz</span><input name="iletisim" maxlength="120" type="email" placeholder="ornek@gmail.com" required></label>
 <label><span class="et">${cihaz}Cihaz kimliği <button type="button" class="soru" data-not="yardim" aria-label="Cihaz kimliği nasıl bulunur?">${nokta}</button></span><input name="cihaz" minlength="6" maxlength="100" autocomplete="off" required></label>
@@ -33,7 +33,8 @@ document.body.innerHTML = `<header><div class="kap">${marka()}<nav>${Object.entr
 <button class="btn" id="btn">${k(Bv.buton || "Gönder")}</button><div id="sonuc" role="status"></div></form></main>${altBilgi()}`;
 const f = document.getElementById("form"), s = document.getElementById("sonuc"), b = document.getElementById("btn");
 document.querySelectorAll("[data-not]").forEach(d => d.onclick = () => { const y = document.getElementById(d.dataset.not); y.hidden = !y.hidden; d.setAttribute("aria-expanded", String(!y.hidden)); });
-f.addEventListener("change", () => { f.instagram.required = f.yontem.value === "instagram"; });
+/* Baştaki fazla @ işaretlerini temizler (@@ad -> @ad). */
+for (const ad of ["instagram", "youtube"]) f[ad].addEventListener("blur", () => { const v = f[ad].value.trim().replace(/^@+/, ""); f[ad].value = v ? "@" + v : ""; });
 if (!guvenliLink(API)) { b.disabled = true; s.textContent = Bv.bagliDegilMesaji || "Başvurular şu an kapalı."; }
 else fetch(API + "?action=ayar").then(r => r.json()).then(a => { if (!a.acik) { b.disabled = true; s.textContent = "Başvurular şu an kapalı."; } }).catch(() => {});
 f.onsubmit = async e => {
