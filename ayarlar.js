@@ -598,7 +598,7 @@ window.AYAR = {
       "Aşağıdaki alana yapıştırın."
     ],
     "youtubeLinki": "",
-    "apiAdresi": "",
+    "apiAdresi": "https://script.google.com/macros/s/AKfycbzOiVRCXImawqe0Kz14t0kavgAbQtZzrhXbQ_5d2WnqJVmw8EgkJXmC4Y_ZPCr2_HFKPA/exec",
     "buton": "Gönder",
     "bagliDegilMesaji": "Başvurular şu an kapalı.",
     "instagramNotu": "Translate Screen'i takip edin!",
