@@ -14,11 +14,26 @@
     konusan: "Konuşan", asil: "Orijinal metin", ceviri: "Çeviri", tema: "Sahne renkleri", acik: "Çeviri açıkken yazı", kapali: "Çeviri kapalıyken yazı", not: "Not", rozet: "Rozet",
     satisSekli: "Satış şekli (magaza, web, sunucu)", magazaNotu: "Store notu", webNotu: "Web notu", paketler: "Paketler", maddeler: "Maddeler", goster: "Göster", ad: "Ad", fiyat: "Fiyat",
     donem: "Dönem", eskiFiyat: "Eski (üstü çizili) fiyat", link: "Link (https://...)", oneCikan: "Öne çıkar", aciklama: "Açıklama", odemeLinki: "Ödeme linki", magazaUrunKimligi: "Store ürün kimliği",
+    intro: "Açılış videosu", nasil: "Nasıl çalışır", uygulama: "Uygulamayı tanıyın (tur penceresi)", web: "Web planları",
     id: "Kimlik", grup: "Grup", paket: "Hangi paketten itibaren", sunucuAdresi: "Sunucu adresi", urunKodu: "Ürün kodu", odemeYolu: "Ödeme isteği yolu", soru: "Soru", cevap: "Cevap",
     taslak: "Taslak uyarısı göster", cloudflareKodu: "Cloudflare Web Analytics kodu (boşsa kapalı)", buton_: "", yenilikler: "Yenilikler (sürüm notları)", surum: "Sürüm no", tur: "Güncelleme türü (Major / Minor / Patch / Yayın)", store: "Microsoft Store'da yayınlandı",
     yakinda: "Yakında gelecek sürüm", ilkKac: "Başta kaç sürüm görünsün", tumunuGoster: "'Tümünü göster' düğme yazısı", azGoster: "'Daha az göster' düğme yazısı", analiz: "İstatistik", siteUrl: "Sitenin adresi (GitHub Pages linkiniz)", basvuru: "Lisans başvuru sayfası (gizli)", altBaslik: "Alt başlık", youtubeLinki: "YouTube kanal linki", apiAdresi: "Başvuru sistemi adresi (Apps Script …/exec)", bagliDegilMesaji: "Sistem bağlı değilken yazı", instagramNotu: "Instagram ünlem notu", youtubeNotu: "YouTube ünlem notu", basariMesaji: "Başvuru sonrası görünen mesaj"
   };
   const RESIM = /^(logo|resim|instagramLogo)$/;
+  /* Yazı yerine seçenek listesi çıkan alanlar: [değer, görünen ad] */
+  const SECENEK = {
+    satisSekli: [["magaza", "Microsoft Store (ödeme Store'da alınır)"], ["web", "Web (kendi ödeme linkiniz)"], ["sunucu", "Kendi lisans sunucum"]],
+    tur: [["Major", "Major (büyük yenilik)"], ["Minor", "Minor (yeni özellik)"], ["Patch", "Patch (hata düzeltme)"], ["Yayın", "Yayın (ilk sürüm)"], ["Yakında", "Yakında"]]
+  };
+  /* Alan altında gri açıklama */
+  const IPUCU = {
+    siteUrl: "Sitenizin yayın adresi. Arama motorları ve paylaşımlar için kullanılır.", apiAdresi: "Google Apps Script'te Erişim: Herkes olan dağıtımın /exec ile biten adresi.",
+    cloudflareKodu: "Cloudflare Web Analytics sayfasındaki 32 karakterlik kod. Boşsa istatistik kapalıdır.", magazaLinki: "İndir düğmelerinin gideceği Microsoft Store adresi.",
+    instagram: "Başında @ olmadan yazın.", satisSekli: "Planlar bölümündeki düğmelerin nereye gideceğini belirler.", oneCikan: "Kartı çerçeveyle öne çıkarır.",
+    eskiFiyat: "Boş bırakırsanız üstü çizili fiyat görünmez.", rozet: "Kartın üstündeki küçük etiket. Boş bırakılabilir.", temaSahneyeGore: "Açıkken siteyi örnek ekranın renkleri değiştirir.",
+    store: "Açıkken sürüm kartında Microsoft Store rozeti görünür.", goster: "Kapatırsanız bu öğe sitede görünmez.", youtubeLinki: "Boşsa başvuru sayfasında YouTube düğmesi çıkmaz.",
+    logo: "Sol üstte ve sekmede görünen resim. Yükle düğmesiyle değiştirebilirsiniz.", taslak: "Yasal metin taslaksa sayfada uyarı çıkar. Metinleri kesinleştirince kapatın."
+  };
   const el = (t, o = {}, ...c) => { const e = Object.assign(document.createElement(t), o); e.append(...c); return e; };
   const kopya = x => JSON.parse(JSON.stringify(x));
   let cfg = null, veri = null, kirli = { ayar: false, yasal: false }, sekme = null;
@@ -77,14 +92,27 @@
   const isle = kaynak => { kirli[kaynak] = true; $("kaydet").disabled = false; $("kaydet").textContent = "Kaydet ve yayınla"; };
 
   function satir(ust, a, etiket, kaynak) {
-    const v = ust[a]; let g;
-    if (typeof v === "boolean") g = el("input", { type: "checkbox", checked: v });
+    const v = ust[a]; let g, kutu;
+    const sec = typeof a === "string" && typeof v === "string" ? SECENEK[a] : null;
+    if (sec) {
+      g = el("select"); (sec.some(([d]) => d === v) ? sec : [...sec, [v, v]]).forEach(([d, t]) => g.append(el("option", { value: d, textContent: t, selected: d === v })));
+    } else if (typeof v === "boolean") g = el("input", { type: "checkbox", checked: v });
     else if (typeof v === "number") g = el("input", { type: "number", value: v });
     else if (/^#[0-9a-f]{6}$/i.test(v)) g = el("input", { type: "color", value: v });
     else if (String(v).length > 70 || String(v).includes("\n")) g = el("textarea", { rows: 3, value: v });
     else g = el("input", { type: "text", value: v });
     g.oninput = g.onchange = () => { ust[a] = g.type === "checkbox" ? g.checked : g.type === "number" ? Number(g.value) : g.value; isle(kaynak); };
-    let kutu = g;
+    kutu = g;
+    if (g.type === "checkbox") {
+      const yazi = el("span", { className: "durumYazi", textContent: g.checked ? "Açık" : "Kapalı" });
+      g.addEventListener("change", () => { yazi.textContent = g.checked ? "Açık" : "Kapalı"; });
+      kutu = el("label", { className: "anahtar" }, g, el("i"), yazi);
+    } else if (g.type === "color") {
+      const t = el("input", { type: "text", value: v, maxLength: 7, className: "hex" });
+      g.addEventListener("input", () => { t.value = g.value; });
+      t.oninput = () => { if (/^#[0-9a-f]{6}$/i.test(t.value)) { g.value = t.value; ust[a] = t.value; isle(kaynak); } };
+      kutu = el("div", { className: "renk" }, g, t);
+    }
     if (typeof a === "string" && RESIM.test(a) && g.type === "text") {
       const on = el("img", { alt: "" }), dosya = el("input", { type: "file", accept: "image/*", hidden: true });
       const goster = () => { on.src = /^https?:/.test(g.value) ? g.value : "../" + g.value; on.hidden = !g.value; };
@@ -100,6 +128,7 @@
       };
       kutu = el("div", { className: "resim" }, g, on, el("button", { type: "button", className: "ikinci", textContent: "Yükle", onclick: () => dosya.click() }), dosya);
     }
+    if (typeof a === "string" && IPUCU[a]) kutu = el("div", {}, kutu, el("small", { className: "ipucu", textContent: IPUCU[a] }));
     return el("label", { className: "alan" }, el("span", { textContent: etiket }), kutu);
   }
 
@@ -132,25 +161,57 @@
     ciz();
   }
 
+  /* Sol menü grupları. Listede olmayan bölümler "Diğer" altında görünür. */
+  const GRUP = [
+    ["Genel", ["genel", "renkler", "menu", "bolumler", "altNot", "analiz"]],
+    ["Ana sayfa içerikleri", ["giris", "demo", "adimlar", "kilavuz", "kullanim", "galeri", "ozellikler", "motorlar", "dublaj", "gizlilik", "konsol", "hakkinda", "kapanis"]],
+    ["Satış ve sürümler", ["planlar", "magaza", "lisans", "yenilikler"]],
+    ["Destek", ["sss", "destek"]],
+    ["Gizli başvuru sayfası", ["basvuru"]],
+    ["Yasal", ["yasal"]]
+  ];
+  const acikGrup = new Set(["Genel"]);
+
   function ciz() {
-    ana.replaceChildren();
-    const bar = el("div", { className: "sekmeler" }), kutu = el("div");
-    const S = Object.keys(veri.ayar.nesne).map(k => ({ id: k, ad: AD[k] || k, nesne: veri.ayar.nesne, kaynak: "ayar" }));
-    S.push({ id: "yasal", ad: AD.yasal, nesne: { yasal: veri.yasal.nesne }, kaynak: "yasal" });
+    document.body.classList.add("panel"); ana.replaceChildren();
+    const S = {};
+    Object.keys(veri.ayar.nesne).forEach(k => { S[k] = { id: k, ad: AD[k] || k, nesne: veri.ayar.nesne, kaynak: "ayar" }; });
+    S.yasal = { id: "yasal", ad: AD.yasal, nesne: { yasal: veri.yasal.nesne }, kaynak: "yasal" };
+    const kutu = el("div", { className: "icerik" }), yan = el("nav", { className: "yan" }), baslik = el("h1", { className: "sayfaBasligi" });
     const goster = s => {
-      sekme = s.id; bar.querySelectorAll("button").forEach(b => b.classList.toggle("secili", b.dataset.id === s.id)); kutu.replaceChildren();
+      sekme = s.id; baslik.textContent = s.ad; kutu.replaceChildren();
+      yan.querySelectorAll("button[data-id]").forEach(b => b.classList.toggle("secili", b.dataset.id === s.id));
+      const sec = yan.querySelector(`button[data-id="${s.id}"]`); if (sec) { const g = sec.closest("details"); if (g) g.open = true; }
+      yan.classList.remove("acik");
       if (s.id === "yasal") kutu.append(el("p", { innerHTML: "<small>Bunlar taslaktır. [KÖŞELİ] alanları doldurun, hukukçuya kontrol ettirin, sonra \"Taslak uyarısı göster\" kutusunu kapatın.</small>" }));
       const v = s.id === "yasal" ? veri.yasal.nesne : s.nesne[s.id];
       if (v !== null && typeof v === "object" && !Array.isArray(v)) Object.keys(v).forEach(n => dugum(v, n, (s.id === "yasal" ? v[n].baslik : AD[n]) || n, s.kaynak, kutu, false));
       else dugum(s.nesne, s.id, s.ad, s.kaynak, kutu, true);
+      scrollTo({ top: 0 });
     };
-    S.forEach(s => { const d = el("button", { type: "button", textContent: s.ad, onclick: () => goster(s) }); d.dataset.id = s.id; bar.append(d); });
+    const ara = el("input", { type: "text", placeholder: "Menüde ara…", className: "ara" });
+    yan.append(ara);
+    const bilinen = new Set(GRUP.flatMap(g => g[1])), diger = Object.keys(S).filter(k => !bilinen.has(k));
+    const gruplar = GRUP.map(([ad, idler]) => [ad, idler.filter(i => S[i])]); if (diger.length) gruplar.push(["Diğer", diger]);
+    const grupKutulari = [];
+    gruplar.forEach(([gad, idler]) => {
+      if (!idler.length) return;
+      const d = el("details", { className: "grup", open: acikGrup.has(gad) }, el("summary", { textContent: gad })), liste = el("div");
+      idler.forEach(id => { const b = el("button", { type: "button", textContent: S[id].ad, onclick: () => goster(S[id]) }); b.dataset.id = id; liste.append(b); });
+      d.append(liste); d.addEventListener("toggle", () => { d.open ? acikGrup.add(gad) : acikGrup.delete(gad); }); yan.append(d); grupKutulari.push(d);
+    });
+    ara.oninput = () => {
+      const q = ara.value.trim().toLocaleLowerCase("tr");
+      grupKutulari.forEach(d => { let var_ = false; d.querySelectorAll("button").forEach(b => { const e = !q || b.textContent.toLocaleLowerCase("tr").includes(q); b.hidden = !e; var_ = var_ || e; }); d.hidden = !var_; if (q && var_) d.open = true; });
+    };
     const alt = el("div", { className: "alt" },
       el("button", { id: "kaydet", type: "button", textContent: "Kaydet ve yayınla", disabled: true, onclick: kaydet }),
       el("button", { type: "button", className: "ikinci", textContent: "Önizle", onclick: () => { try { localStorage.setItem("ts_onizleme", JSON.stringify(veri.ayar.nesne)); window.open("../index.html?onizleme"); } catch (e) { mesaj("Önizleme açılamadı.", "hata"); } } }),
       el("button", { type: "button", className: "ikinci", textContent: "Yenile (kaydedilmemişleri at)", onclick: () => { if (!kirli.ayar && !kirli.yasal || confirm("Kaydedilmemiş değişiklikler silinecek.")) baslat(); } }),
       el("small", { textContent: "Kayıttan sonra site birkaç dakikada güncellenir." }));
-    ana.append(bar, kutu, alt); goster(S.find(s => s.id === sekme) || S[0]);
+    const ust = el("div", { className: "ustSerit" }, el("button", { type: "button", className: "ikinci menuDugme", textContent: "☰ Menü", onclick: () => yan.classList.toggle("acik") }), baslik);
+    ana.append(el("div", { className: "duzen" }, yan, el("div", { className: "sag" }, ust, kutu, alt)));
+    goster(S[sekme] || S.genel);
   }
 
   async function kaydet() {
