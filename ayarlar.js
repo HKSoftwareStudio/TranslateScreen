@@ -302,7 +302,7 @@ window.AYAR = {
         "surum": "1.5.0",
         "tur": "Minor",
         "baslik": "Mini pencere",
-        "metin": "Oyun içi mini pencere ve performans sayacı. Altyazıyı ekran kaydından ve paylaşımından gizleme seçeneği.",
+        "metin": "Oyun içi mini pencere ve performans sayacı. Gizlilik ayarı: altyazıyı OBS, TeamViewer, Discord ve Zoom gibi ekran kaydı ve paylaşım araçlarından gizleme.",
         "store": false
       },
       {
@@ -603,10 +603,11 @@ window.AYAR = {
     ],
     "youtubeLinki": "",
     "apiAdresi": "https://script.google.com/macros/s/AKfycbzOiVRCXImawqe0Kz14t0kavgAbQtZzrhXbQ_5d2WnqJVmw8EgkJXmC4Y_ZPCr2_HFKPA/exec",
+    "yonetimAdresi": "",
     "buton": "Gönder",
     "bagliDegilMesaji": "Başvurular şu an kapalı.",
     "instagramNotu": "Translate Screen'i takip edin!",
     "youtubeNotu": "Hangi hesapla abone oldunuz?",
-    "basariMesaji": "Başvurunuz başarılı şekilde alınmıştır. Abonelik teyitlemesinden sonra en yakın zamanda seçtiğiniz methodla dönüş yapılacaktır."
+    "basariMesaji": "Başvurunuz başarılı şekilde alınmıştır. Abonelik durumunuz kontrol edildikten sonra en yakın zamanda seçtiğiniz iletişim metodu ile tarafınıza dönüş yapılacaktır."
   }
 };

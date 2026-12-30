@@ -17,7 +17,7 @@
     intro: "Açılış videosu", nasil: "Nasıl çalışır", uygulama: "Uygulamayı tanıyın (tur penceresi)", web: "Web planları",
     id: "Kimlik", grup: "Grup", paket: "Hangi paketten itibaren", sunucuAdresi: "Sunucu adresi", urunKodu: "Ürün kodu", odemeYolu: "Ödeme isteği yolu", soru: "Soru", cevap: "Cevap",
     taslak: "Taslak uyarısı göster", cloudflareKodu: "Cloudflare Web Analytics kodu (boşsa kapalı)", buton_: "", yenilikler: "Yenilikler (sürüm notları)", surum: "Sürüm no", tur: "Güncelleme türü (Major / Minor / Patch / Yayın)", store: "Microsoft Store'da yayınlandı",
-    yakinda: "Yakında gelecek sürüm", ilkKac: "Başta kaç sürüm görünsün", tumunuGoster: "'Tümünü göster' düğme yazısı", azGoster: "'Daha az göster' düğme yazısı", analiz: "İstatistik", siteUrl: "Sitenin adresi (GitHub Pages linkiniz)", basvuru: "Lisans başvuru sayfası (gizli)", altBaslik: "Alt başlık", youtubeLinki: "YouTube kanal linki", apiAdresi: "Başvuru sistemi adresi (Apps Script …/exec)", bagliDegilMesaji: "Sistem bağlı değilken yazı", instagramNotu: "Instagram ünlem notu", youtubeNotu: "YouTube ünlem notu", basariMesaji: "Başvuru sonrası görünen mesaj"
+    yakinda: "Yakında gelecek sürüm", ilkKac: "Başta kaç sürüm görünsün", tumunuGoster: "'Tümünü göster' düğme yazısı", azGoster: "'Daha az göster' düğme yazısı", analiz: "İstatistik", siteUrl: "Sitenin adresi (GitHub Pages linkiniz)", basvuru: "Lisans başvuru sayfası (gizli)", altBaslik: "Alt başlık", youtubeLinki: "YouTube kanal linki", apiAdresi: "Başvuru sistemi adresi (Apps Script …/exec)", bagliDegilMesaji: "Sistem bağlı değilken yazı", instagramNotu: "Instagram ünlem notu", youtubeNotu: "YouTube ünlem notu", basariMesaji: "Başvuru sonrası görünen mesaj", yonetimAdresi: "Başvuru yönetim paneli adresi"
   };
   const RESIM = /^(logo|resim|instagramLogo)$/;
   /* Yazı yerine seçenek listesi çıkan alanlar: [değer, görünen ad] */
@@ -27,6 +27,7 @@
   };
   /* Alan altında gri açıklama */
   const IPUCU = {
+    yonetimAdresi: "Apps Script'te Erişim: Yalnızca ben olan dağıtımın adresi. Yazınca sol menüde \"Başvuruları yönet\" bağlantısı çıkar.",
     siteUrl: "Sitenizin yayın adresi. Arama motorları ve paylaşımlar için kullanılır.", apiAdresi: "Google Apps Script'te Erişim: Herkes olan dağıtımın /exec ile biten adresi.",
     cloudflareKodu: "Cloudflare Web Analytics sayfasındaki 32 karakterlik kod. Boşsa istatistik kapalıdır.", magazaLinki: "İndir düğmelerinin gideceği Microsoft Store adresi.",
     instagram: "Başında @ olmadan yazın.", satisSekli: "Planlar bölümündeki düğmelerin nereye gideceğini belirler.", oneCikan: "Kartı çerçeveyle öne çıkarır.",
@@ -189,6 +190,8 @@
       else dugum(s.nesne, s.id, s.ad, s.kaynak, kutu, true);
       scrollTo({ top: 0 });
     };
+    const ya = veri.ayar.nesne.basvuru && veri.ayar.nesne.basvuru.yonetimAdresi;
+    if (/^https:\/\//.test(ya || "")) yan.append(el("a", { className: "yanLink", href: ya, target: "_blank", rel: "noopener", textContent: "Başvuruları yönet ↗" }));
     const ara = el("input", { type: "text", placeholder: "Menüde ara…", className: "ara" });
     yan.append(ara);
     const bilinen = new Set(GRUP.flatMap(g => g[1])), diger = Object.keys(S).filter(k => !bilinen.has(k));
