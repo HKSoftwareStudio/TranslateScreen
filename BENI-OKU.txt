@@ -8,7 +8,7 @@ YAYINLAMAK: Klasörü statik barındırmaya yükleyin (Netlify, Cloudflare Pages
 
 YAYINDAN ÖNCE
 [ ] Microsoft Store uygulama linkini girin (boşken düğmeler "Yakında" görünür).
-[ ] 299,99 TL ve 1 günlük denemenin Partner Center'da gerçekten böyle olduğunu kontrol edin.
+[ ] Aylık 98,75 TL, yıllık 875 TL ve 7 günlük denemenin Partner Center'da böyle olduğunu kontrol edin.
 [ ] yasal.js içindeki [KÖŞELİ] alanları doldurun, hukukçuya kontrol ettirin, taslak: false yapın.
 
 İLERİDE WEB'DEN SATIŞ

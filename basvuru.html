@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Promosyon Başvurusu</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="stil.css"></head><body>
+<script src="ayarlar.js"></script><script src="yasal.js"></script><script src="ortak.js"></script>
+<script>
+/* Gizli lisans başvuru sayfası: menüde bağlantısı yok, arama motorlarından gizli.
+   Metinler ve arka uç adresi: ayarlar.js > basvuru */
+const Bv = A.basvuru || {}, API = (Bv.apiAdresi || "").replace(/\/+$/, "");
+const hedef = { nasil: "adimlar", kilavuz: "kilavuz", dublaj: "dublaj", ozellikler: "ozellikler", planlar: "planlar", sss: "sss", destek: "destek" };
+const yt = simge('<rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/>');
+const cihaz = simge('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>');
+const anahtar = simge('<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/>');
+const unlem = simge('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/>');
+const nokta = simge('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>');
+document.title = Bv.baslik || "Promosyon Başvurusu";
+document.body.innerHTML = `<header><div class="kap">${marka()}<nav>${Object.entries(A.menu).filter(([a]) => A.bolumler[a === "nasil" ? "adimlar" : hedef[a] || a]).map(([a, y]) =>
+  `<a href="${a === "yenilikler" ? "yenilikler.html" : "index.html#" + (hedef[a] || a)}">${a === "destek" ? postaSimgesi() : ""}${k(y)}</a>`).join("")}</nav>
+<div class="sosyal">${A.genel.instagram ? `<a href="https://www.instagram.com/${encodeURIComponent(A.genel.instagram)}" target="_blank" rel="noopener">${instaSimgesi()}Instagram</a>` : ""}<a href="mailto:${k(A.genel.eposta)}">${postaSimgesi()}E-posta</a></div>${dugme("İndir", A.genel.magazaLinki)}</div></header>
+<main class="kap basvuru"><h1 style="font-size:32px">${k(Bv.baslik)}</h1><p>${k(Bv.altBaslik)}</p>
+<form class="kart form" id="form">
+<label><span class="et">${instaSimgesi()}Instagram kullanıcı adınız <button type="button" class="soru" data-not="notIg" aria-label="Bilgi">${unlem}</button></span><input name="instagram" maxlength="40" placeholder="@kullaniciadi"></label>
+<div class="yardim" id="notIg" hidden>${k(Bv.instagramNotu)}</div>
+<label><span class="et">${yt}YouTube kullanıcı adınız <button type="button" class="soru" data-not="notYt" aria-label="Bilgi">${unlem}</button></span><input name="youtube" maxlength="80" placeholder="@kullaniciadi"></label>
+<div class="yardim" id="notYt" hidden>${k(Bv.youtubeNotu)}</div>
+<label><span class="et">${postaSimgesi()}Gmail adresiniz</span><input name="iletisim" maxlength="120" type="email" placeholder="ornek@gmail.com" required></label>
+<label><span class="et">${cihaz}Cihaz kimliği <button type="button" class="soru" data-not="yardim" aria-label="Cihaz kimliği nasıl bulunur?">${nokta}</button></span><input name="cihaz" minlength="6" maxlength="100" autocomplete="off" required></label>
+<div class="yardim" id="yardim" hidden><ol>${(Bv.adimlar || []).map(x => `<li>${k(x)}</li>`).join("")}</ol></div>
+<fieldset class="kodsec"><legend class="et">${anahtar}Kodu nereden almak istersiniz?</legend>
+<label class="secenek"><input type="radio" name="yontem" value="gmail" checked><span>${postaSimgesi()}Gmail</span></label>
+<label class="secenek"><input type="radio" name="yontem" value="instagram"><span>${instaSimgesi()}Instagram</span></label></fieldset>
+<input class="tuzak" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="not">Bilgileriniz yalnızca başvurunuzu değerlendirmek ve kodu size ulaştırmak için kullanılır.</p>
+<button class="btn" id="btn">${k(Bv.buton || "Gönder")}</button><div id="sonuc" role="status"></div></form></main>${altBilgi()}`;
+const f = document.getElementById("form"), s = document.getElementById("sonuc"), b = document.getElementById("btn");
+document.querySelectorAll("[data-not]").forEach(d => d.onclick = () => { const y = document.getElementById(d.dataset.not); y.hidden = !y.hidden; d.setAttribute("aria-expanded", String(!y.hidden)); });
+f.addEventListener("change", () => { f.instagram.required = f.yontem.value === "instagram"; });
+if (!guvenliLink(API)) { b.disabled = true; s.textContent = Bv.bagliDegilMesaji || "Başvurular şu an kapalı."; }
+else fetch(API + "?action=ayar").then(r => r.json()).then(a => { if (!a.acik) { b.disabled = true; s.textContent = "Başvurular şu an kapalı."; } }).catch(() => {});
+f.onsubmit = async e => {
+  e.preventDefault(); b.disabled = true; s.textContent = "Gönderiliyor…";
+  const d = Object.fromEntries(new FormData(f));
+  try { const r = await (await fetch(API, { method: "POST", body: JSON.stringify(d) })).json();
+    if (r.ok) { s.textContent = Bv.basariMesaji || r.mesaj || "Başvurunuz alınmıştır."; f.reset(); f.dispatchEvent(new Event("change")); return; } s.textContent = r.mesaj || "Başvuru gönderilemedi."; }
+  catch (x) { s.textContent = "Gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin."; }
+  b.disabled = false;
+};
+</script></body></html>

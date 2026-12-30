@@ -11,7 +11,8 @@ window.AYAR = {
     "yakindaYazisi": "Yakında",
     "instagram": "translatescreen",
     "temaSahneyeGore": true,
-    "instagramLogo": ""
+    "instagramLogo": "",
+    "siteUrl": "https://hksoftwarestudio.github.io/TranslateScreen/"
   },
   "renkler": {
     "arkaPlan": "#070b18",
@@ -41,12 +42,14 @@ window.AYAR = {
     "kullanim": true,
     "galeri": true,
     "intro": true,
-    "kilavuz": true
+    "kilavuz": true,
+    "yenilikler": true
   },
   "menu": {
     "nasil": "Nasıl çalışır",
     "kilavuz": "Nasıl kullanılır",
     "ozellikler": "Özellikler",
+    "yenilikler": "Yenilikler",
     "planlar": "Planlar",
     "sss": "SSS",
     "destek": "İletişim"
@@ -222,6 +225,151 @@ window.AYAR = {
       }
     ]
   },
+  "yenilikler": {
+    "baslik": "Yenilikler",
+    "not": "1.0.1 – 1.9.3 arası sürümler geliştirme aşamasında kullanıldı. Microsoft Store'a 1.0.0.0 ve 2.0.0.0 yüklendi.",
+    "yakinda": {
+      "goster": false,
+      "surum": "3.0",
+      "baslik": "Türkçe dublaj",
+      "metin": "Çevrilen altyazıyı Türkçe seslendiren dublaj geliyor."
+    },
+    "liste": [
+      {
+        "surum": "2.0.0.0",
+        "tur": "Major",
+        "baslik": "Yeni arayüz",
+        "metin": "Arayüz baştan yazıldı. Tüm sayfalar yenilendi; uygulama daha akıcı ve hızlı çalışıyor.",
+        "store": true
+      },
+      {
+        "surum": "1.9.3",
+        "tur": "Patch",
+        "baslik": "Kararlılık güncellemesi",
+        "metin": "Fiyat gösterimi ve genel kararlılık iyileştirildi.",
+        "store": false
+      },
+      {
+        "surum": "1.9.2",
+        "tur": "Patch",
+        "baslik": "Satın alma iyileştirmesi",
+        "metin": "Satın alma süreci iyileştirildi.",
+        "store": false
+      },
+      {
+        "surum": "1.9.1",
+        "tur": "Patch",
+        "baslik": "Abonelik düzeltmeleri",
+        "metin": "Doğrulama başarısız hatası giderildi. 7 gün deneme sürümü getirildi.",
+        "store": false
+      },
+      {
+        "surum": "1.9.0",
+        "tur": "Minor",
+        "baslik": "Lisans ve abonelik",
+        "metin": "Lisans sistemi, Microsoft Store üzerinden abonelik satın alma ve fiyat gösterimi eklendi.",
+        "store": false
+      },
+      {
+        "surum": "1.8.0",
+        "tur": "Minor",
+        "baslik": "Geçmiş ve kişiselleştirme",
+        "metin": "Son 30 günün çeviri geçmişi, arama ve dışa aktarma. Temalar, Türkçe/İngilizce arayüz, açılış videosu, sıfırlama düğmeleri ve destek talebi.",
+        "store": false
+      },
+      {
+        "surum": "1.7.0",
+        "tur": "Minor",
+        "baslik": "Yeni çeviri motorları",
+        "metin": "Kendi API anahtarınızla ChatGPT, Gemini ve DeepL kullanılabiliyor. Model listesi ve bağlantı testi eklendi.",
+        "store": false
+      },
+      {
+        "surum": "1.6.0",
+        "tur": "Minor",
+        "baslik": "Hız ve performans",
+        "metin": "Altyazı hız ve performans ayarları, hazır şablonlar, performans panosu ve motor karşılaştırması.",
+        "store": false
+      },
+      {
+        "surum": "1.5.1",
+        "tur": "Patch",
+        "baslik": "Mini pencere düzeltmeleri",
+        "metin": "Mini pencerenin görünümü ve davranışı iyileştirildi.",
+        "store": false
+      },
+      {
+        "surum": "1.5.0",
+        "tur": "Minor",
+        "baslik": "Mini pencere",
+        "metin": "Oyun içi mini pencere ve performans sayacı. Altyazıyı ekran kaydından ve paylaşımından gizleme seçeneği.",
+        "store": false
+      },
+      {
+        "surum": "1.4.0",
+        "tur": "Minor",
+        "baslik": "Çift monitör ve kısayol",
+        "metin": "Çift monitör desteği, uygulamayı hızlı başlatmak için kısayol ataması ve Canlı Akış.",
+        "store": false
+      },
+      {
+        "surum": "1.3.1",
+        "tur": "Patch",
+        "baslik": "Yakalama düzeltmeleri",
+        "metin": "Metin yakalamadaki bölge ve okuma hataları giderildi.",
+        "store": false
+      },
+      {
+        "surum": "1.3.0",
+        "tur": "Minor",
+        "baslik": "Metin yakalama",
+        "metin": "Metin yakalama ayarları ve oyun, video gibi durumlar için hazır şablonlar.",
+        "store": false
+      },
+      {
+        "surum": "1.2.1",
+        "tur": "Patch",
+        "baslik": "Görünüm ve konum düzeltmeleri",
+        "metin": "Hazır görünüm, önizleme ve altyazı konumu hataları giderildi.",
+        "store": false
+      },
+      {
+        "surum": "1.2.0",
+        "tur": "Minor",
+        "baslik": "Altyazı görünümü",
+        "metin": "Hazır görünümler; yazı tipi, renk, kenarlık ve arka plan ayarları; altyazı konumu ve gösterim modları; orijinal metni gösterme; altyazıyı ekranda deneme.",
+        "store": false
+      },
+      {
+        "surum": "1.1.1",
+        "tur": "Patch",
+        "baslik": "Çevrimdışı motor kararlılığı",
+        "metin": "Çevrimdışı motorun kararlılığı artırıldı.",
+        "store": false
+      },
+      {
+        "surum": "1.1.0",
+        "tur": "Minor",
+        "baslik": "Çevrimdışı motor",
+        "metin": "İnternet gerektirmeyen, cihazda çalışan çevrimdışı çeviri motoru.",
+        "store": false
+      },
+      {
+        "surum": "1.0.1",
+        "tur": "Patch",
+        "baslik": "Kararlılık güncellemesi",
+        "metin": "Açılış ve çökme sorunları giderildi.",
+        "store": false
+      },
+      {
+        "surum": "1.0.0.0",
+        "tur": "Yayın",
+        "baslik": "İlk sürüm",
+        "metin": "Ekrandan bölge seçip yazıyı okur, çevirir ve altyazı olarak gösterir. Okuma ve çevrilecek dil seçimi.",
+        "store": true
+      }
+    ]
+  },
   "motorlar": {
     "baslik": "Çeviri motorunu siz seçin",
     "liste": [
@@ -266,12 +414,34 @@ window.AYAR = {
     "magaza": [
       {
         "goster": true,
-        "ad": "Premium Yıllık",
+        "ad": "7 Gün Ücretsiz",
+        "fiyat": "0 TL",
+        "donem": "/ 7 gün",
+        "eskiFiyat": "",
+        "rozet": "",
+        "buton": "Şimdi dene",
+        "link": "",
+        "oneCikan": false
+      },
+      {
+        "goster": true,
+        "ad": "Premium Aylık",
         "fiyat": "98,75 TL",
-        "donem": "/ aylık",
+        "donem": "/ ay",
         "eskiFiyat": "",
         "rozet": "7 gün ücretsiz deneme",
-        "buton": "Store'da abone ol",
+        "buton": "Aboneliği başlat",
+        "link": "",
+        "oneCikan": false
+      },
+      {
+        "goster": true,
+        "ad": "Premium Yıllık",
+        "fiyat": "875 TL",
+        "donem": "/ yıl",
+        "eskiFiyat": "1.185 TL",
+        "rozet": "7 gün ücretsiz deneme",
+        "buton": "Aboneliği başlat",
         "link": "",
         "oneCikan": true
       }
@@ -279,58 +449,36 @@ window.AYAR = {
     "web": [
       {
         "goster": true,
-        "ad": "1 Aylık",
-        "fiyat": "49,99 TL",
+        "ad": "7 Gün Ücretsiz",
+        "fiyat": "0 TL",
+        "donem": "/ 7 gün",
+        "eskiFiyat": "",
+        "rozet": "",
+        "buton": "Şimdi dene",
+        "link": "",
+        "oneCikan": false
+      },
+      {
+        "goster": true,
+        "ad": "Premium Aylık",
+        "fiyat": "98,75 TL",
         "donem": "/ ay",
         "eskiFiyat": "",
-        "rozet": "Örnek fiyat",
-        "buton": "Abone ol",
+        "rozet": "7 gün ücretsiz deneme",
+        "buton": "Aboneliği başlat",
         "link": "",
         "oneCikan": false
       },
       {
         "goster": true,
-        "ad": "3 Aylık",
-        "fiyat": "134,99 TL",
-        "donem": "/ 3 ay",
-        "eskiFiyat": "149,97 TL",
-        "rozet": "Örnek fiyat",
-        "buton": "Abone ol",
-        "link": "",
-        "oneCikan": false
-      },
-      {
-        "goster": true,
-        "ad": "6 Aylık",
-        "fiyat": "254,99 TL",
-        "donem": "/ 6 ay",
-        "eskiFiyat": "299,94 TL",
-        "rozet": "Örnek fiyat",
-        "buton": "Abone ol",
-        "link": "",
-        "oneCikan": false
-      },
-      {
-        "goster": true,
-        "ad": "12 Aylık",
-        "fiyat": "479,99 TL",
+        "ad": "Premium Yıllık",
+        "fiyat": "875 TL",
         "donem": "/ yıl",
-        "eskiFiyat": "599,88 TL",
-        "rozet": "Örnek fiyat",
-        "buton": "Abone ol",
+        "eskiFiyat": "1.185 TL",
+        "rozet": "7 gün ücretsiz deneme",
+        "buton": "Aboneliği başlat",
         "link": "",
         "oneCikan": true
-      },
-      {
-        "goster": true,
-        "ad": "Ömür Boyu",
-        "fiyat": "1.249,99 TL",
-        "donem": "tek sefer",
-        "eskiFiyat": "",
-        "rozet": "Örnek fiyat",
-        "buton": "Satın al",
-        "link": "",
-        "oneCikan": false
       }
     ]
   },
@@ -344,6 +492,10 @@ window.AYAR = {
       {
         "soru": "Hangi sistemlerde çalışır?",
         "cevap": "Windows 10 (2004 ve üzeri) ve Windows 11. Telefon, Mac veya TV sürümü yoktur."
+      },
+      {
+        "soru": "Ücretsiz deneme var mı?",
+        "cevap": "Evet, 7 gün. Deneme bitmeden Microsoft hesabınızdan iptal ederseniz ücret alınmaz. Abonelik aylık veya yıllık olarak otomatik yenilenir."
       },
       {
         "soru": "İnternetsiz çalışır mı?",
@@ -436,5 +588,21 @@ window.AYAR = {
   },
   "analiz": {
     "cloudflareKodu": ""
+  },
+  "basvuru": {
+    "baslik": "Promosyon Başvurusu",
+    "altBaslik": "YouTube izleyicilerine özel lisans başvurusu",
+    "adimlar": [
+      "Translate Screen'i Microsoft Store'dan indirip kurun.",
+      "Uygulamayı açın, Hakkında bölümündeki cihaz kimliğini kopyalayın.",
+      "Aşağıdaki alana yapıştırın."
+    ],
+    "youtubeLinki": "",
+    "apiAdresi": "",
+    "buton": "Gönder",
+    "bagliDegilMesaji": "Başvurular şu an kapalı.",
+    "instagramNotu": "Translate Screen'i takip edin!",
+    "youtubeNotu": "Hangi hesapla abone oldunuz?",
+    "basariMesaji": "Başvurunuz başarılı şekilde alınmıştır. Abonelik teyitlemesinden sonra en yakın zamanda seçtiğiniz methodla dönüş yapılacaktır."
   }
 };

@@ -96,6 +96,14 @@ footer{border-top:1px solid var(--cerceve);padding:36px 0;font-size:14px;color:v
 /* Sahne değişince renkler yumuşak geçer */
 body,header,.kart,.bant,.btn,details,footer,.hap,.sosyal a,.sekmeler button,.aciklama button,.galeri button,h1 span{transition:background-color .8s,border-color .8s,color .8s,translate .15s}
 
+/* Dublaj bölümü */
+.dalga{display:flex;gap:4px;justify-content:center;align-items:center;height:60px;margin:22px 0}
+.dalga i{width:5px;height:100%;border-radius:3px;background:linear-gradient(var(--vurgu),var(--vurgu2));animation:dalga 1.3s ease-in-out infinite}
+@keyframes dalga{0%,100%{transform:scaleY(.15)}50%{transform:scaleY(1)}}
+#dublaj .izgara{text-align:left}#dublaj .sira{justify-content:center}
+@media(max-width:780px){.dalga{gap:2px}.dalga i{width:3px}}
+@media(prefers-reduced-motion:reduce){.dalga i{animation:none;transform:scaleY(.5)}}
+
 /* İletişim simgeleri */
 .simge{width:18px;height:18px;vertical-align:-4px;margin-right:6px;object-fit:contain}
 .iletisim a{border:1px solid var(--cerceve);background:var(--kart);border-radius:12px;padding:10px 16px;text-decoration:none;color:var(--yazi);overflow-wrap:anywhere}
@@ -109,3 +117,29 @@ body,header,.kart,.bant,.btn,details,footer,.hap,.sosyal a,.sekmeler button,.aci
 /* Üst çubuk tek satırda kalsın */
 header .kap{max-width:1320px;column-gap:16px}header nav a{margin-right:13px;white-space:nowrap}
 @media(max-width:1220px){header .btn{display:none}}
+
+
+/* Yenilikler: sürüm geçmişi */
+.surumler{list-style:none;padding:0;margin:26px 0 0 8px;border-left:2px solid var(--cerceve)}
+.surum{position:relative;padding:0 0 16px 26px}
+.surum::before{content:"";position:absolute;left:-7px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--vurgu);box-shadow:0 0 0 4px var(--arkaPlan)}
+.surum.yakinda::before{background:var(--arkaPlan);border:2px dashed var(--vurgu2)}
+.surum.yakinda .kart{border-style:dashed}
+.surum.store .kart{border-color:var(--vurgu)}
+.surum.gizli{display:none}
+.sbas{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.sbas b{font-size:20px}
+.surum .kart{padding:16px 20px}
+
+    .basvuru{max-width:620px;padding-top:30px;padding-bottom:40px}.basvuru ol{padding-left:20px;margin:0 0 6px}.basvuru li{margin:8px 0}
+    .form label{display:block;margin-top:14px}.form label:first-child{margin-top:0}
+    .form input,.form select{width:100%;box-sizing:border-box;background:var(--arkaPlan);color:inherit;border:1px solid var(--cerceve);border-radius:10px;padding:12px;font:inherit;margin-top:6px}
+    .form .btn{width:100%;margin-top:18px;border:0;cursor:pointer}.form .not{font-size:13px;margin-top:14px}#sonuc{margin-top:14px;text-align:center}.tuzak{position:absolute;left:-9999px}
+    
+.form .et{display:flex;align-items:center;gap:8px}.form .et .simge{width:18px;height:18px;flex:none}
+.form .soru{background:none;border:0;color:var(--vurgu2,inherit);cursor:pointer;padding:0;margin-left:2px;display:inline-flex}.form .soru .simge{width:20px;height:20px}
+.form .yardim{margin-top:10px;padding:12px 16px;border:1px dashed var(--cerceve);border-radius:10px}.form .yardim ol{margin:0;padding-left:18px}
+.form fieldset.kodsec{border:0;padding:0;margin:18px 0 0;display:flex;gap:10px;flex-wrap:wrap}.form .kodsec legend{padding:0;margin-bottom:8px;width:100%}
+.form .secenek{display:block;margin:0;flex:1;min-width:130px}.form .secenek input{position:absolute;opacity:0;width:0;height:0}
+.form .secenek span{display:flex;align-items:center;gap:8px;justify-content:center;border:1px solid var(--cerceve);border-radius:10px;padding:12px;cursor:pointer}
+.form .secenek input:checked+span{border-color:var(--vurgu);background:var(--arkaPlan)}.form .secenek input:focus-visible+span{outline:2px solid var(--vurgu)}
+.form .secenek .simge{width:18px;height:18px}

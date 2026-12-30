@@ -1,42 +1,30 @@
-# Yönetim paneli ve istatistik kurulumu (Cloudflare Pages)
+# Yönetim paneli kurulumu (GitHub Pages)
 
-Bu klasör, Cloudflare Pages'te yayınlanacak sitedir. Panel: `https://SİTENİZ/yonetim/`
+Panel adresi: `https://KULLANICI.github.io/DEPO/yonetim/`
 
-## 1) Siteyi GitHub'a koyun (bir kez)
-1. github.com'da ücretsiz hesap açın, **özel (private)** bir depo oluşturun (ör. `translate-screen-site`).
-2. Bu klasörün içindekileri depoya yükleyin (GitHub > Add file > Upload files).
-   `BENI-OKU.txt`, `LISANS.md`, `YONETIM-KURULUM.md` ve `duzenle.html` yüklenmese de olur.
+## 1) Siteyi GitHub'a yükleyin (bir kez)
+1. Depoda (ör. `TranslateScreen`) bu klasörün içindekileri deponun en üstüne yükleyin.
+   `BENI-OKU.txt`, `YONETIM-KURULUM.md` ve `duzenle.html` yüklenmese de olur.
+2. Settings > Pages > Branch: `main`, klasör `/ (root)`. Depo herkese açık (public) olmalıdır.
 
-## 2) Cloudflare Pages'i depoya bağlayın (bir kez)
-Cloudflare > Workers & Pages > Create > Pages > Connect to Git > depoyu seçin.
-Build command: boş. Build output directory: `/` (boş bırakılabilir). Kaydedin.
-Adres: `proje-adi.pages.dev`. Depoya her değişiklik yazıldığında site kendini günceller.
-
-## 3) Erişim anahtarı (token) oluşturun (bir kez)
+## 2) Erişim anahtarı (token) oluşturun (bir kez)
 GitHub > Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate.
 - Repository access: **Only select repositories** > yalnızca site deposu
 - Permissions > Repository permissions > **Contents: Read and write**
-- Süre: istediğiniz kadar (ör. 1 yıl)
-Anahtarı kopyalayın. Kimseyle paylaşmayın.
+Anahtarı kimseyle paylaşmayın, sohbete yazmayın.
 
-## 4) Panele girin
-`https://SİTENİZ/yonetim/` > GitHub kullanıcı adı, depo adı, dal (`main`), anahtar > Bağlan.
-Değiştirin > **Önizle** ile bakın > **Kaydet ve yayınla**. Site birkaç dakikada güncellenir.
-Anahtar yalnızca o tarayıcıda saklanır; bilgisayarı başkası kullanıyorsa "Çıkış" yapın.
+## 3) Panele girin
+`/yonetim/` > kullanıcı adı, depo adı, dal (`main`), anahtar > Bağlan.
+Değiştirin > **Önizle** > **Kaydet ve yayınla**. Site birkaç dakikada güncellenir.
 
-## 5) Paneli koruyun (önerilir)
-Panel anahtarsız işe yaramaz, ama yine de gizleyin:
-Cloudflare > Zero Trust > Access > Applications > Add > Self-hosted > adres: `SİTENİZ/yonetim/*`
-> Policy: yalnızca sizin e-postanız. (50 kişiye kadar ücretsiz.)
+## Yeni sürüm notu eklemek
+Panel > **Yenilikler (sürüm notları)** > Liste > **+ Yeni kayıt (en üste, boş)**.
+Sürüm no, güncelleme türü (Major / Minor / Patch / Yayın), başlık ve açıklamayı yazın.
+Store'a yüklenen sürümde "Microsoft Store'da yayınlandı" kutusunu işaretleyin.
+Başta görünen sürüm sayısını "Başta kaç sürüm görünsün" alanından ayarlayın.
 
-## 6) Ziyaretçi istatistiği (ücretsiz, çerezsiz)
-Cloudflare > Analytics & Logs > **Web Analytics** > Add a site > ana adres.
-"JS snippet" içindeki `"token": "...."` değerini (32 karakter) kopyalayın.
-Panel > **İstatistik** sekmesi > koda yapıştırın > Kaydet. Sonuçlar aynı yerde görünür:
-ziyaretçi, sayfa görüntüleme, ülke, sayfa, yönlendiren site, cihaz, tarayıcı.
-Pages projenizde **Metrics > Enable Web Analytics** düğmesi de aynı işi yapar.
-Not: Ziyaretçi sayısı dışında "Store düğmesine kaç kişi tıkladı" gibi olayları saymaz.
+## Fiyatlar
+Panel > **Planlar ve fiyatlar** > Store planları (Aylık, Yıllık). Gerçek fiyat Partner Center'dadır; ikisi aynı olmalıdır.
 
-## Yayınlamadan önce
-- Store linkini girin, yasal metinlerdeki [KÖŞELİ] alanları doldurun ve hukukçuya kontrol ettirin.
-- Yasal metinlerde Cloudflare Web Analytics ifadesini resmi belgesinden doğrulayın.
+## İstatistik (isteğe bağlı, çerezsiz)
+Cloudflare > Web Analytics > site ekle > 32 karakterlik kodu panel > **İstatistik** sekmesine yapıştırın.

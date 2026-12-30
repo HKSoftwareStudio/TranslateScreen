@@ -26,3 +26,12 @@ if (/^[a-f0-9]{32}$/i.test(A.analiz?.cloudflareKodu || "")) {
   const b = document.createElement("script"); b.defer = true; b.src = "https://static.cloudflareinsights.com/beacon.min.js";
   b.dataset.cfBeacon = JSON.stringify({ token: A.analiz.cloudflareKodu }); document.head.append(b);
 }
+
+    /* Sitenin adresi (ayarlar.js > genel.siteUrl): arama motorları ve paylaşım önizlemesi için. Gizli sayfada eklenmez. */
+    if (/^https:\/\//i.test(A.genel.siteUrl || "") && !document.querySelector('meta[name="robots"]')) {
+      const adres = A.genel.siteUrl.replace(/\/?$/, "/") + (location.pathname.split("/").pop() === "index.html" ? "" : location.pathname.split("/").pop());
+      const ekle = (ad, deger, oz = "name") => { const m = document.createElement("meta"); m.setAttribute(oz, ad); m.content = deger; document.head.append(m); };
+      const l = document.createElement("link"); l.rel = "canonical"; l.href = adres; document.head.append(l);
+      ekle("og:url", adres, "property"); ekle("og:title", A.genel.uygulamaAdi, "property"); ekle("og:type", "website", "property");
+    }
+    

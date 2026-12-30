@@ -11,15 +11,16 @@ const planlar = (P.satisSekli === "web" ? P.web : P.magaza).filter(p => p.goster
   <div class="kart plan ${p.oneCikan ? "one" : ""}">${p.rozet ? `<span class="rozet">${k(p.rozet)}</span>` : ""}
   <h3>${k(p.ad)}</h3><div class="eski">${k(p.eskiFiyat)}</div><div class="fiyat">${k(p.fiyat)} <small>${k(p.donem)}</small></div>
   <ul>${P.maddeler.map(m => `<li>${k(m)}</li>`).join("")}</ul>${dugme(p.buton, p.link || (P.satisSekli === "web" ? "" : A.genel.magazaLinki))}</div>`).join("");
-const menuHedef = { kilavuz: "kilavuz", nasil: "adimlar", ozellikler: "ozellikler", planlar: "planlar", sss: "sss", destek: "destek" };
+const menuHedef = { kilavuz: "kilavuz", dublaj: "dublaj", nasil: "adimlar", ozellikler: "ozellikler", yenilikler: "yenilikler", planlar: "planlar", sss: "sss", destek: "destek" };
 
 document.title = `${A.genel.uygulamaAdi} · ${A.giris.baslik} ${A.giris.baslikVurgu}`;
 document.body.innerHTML = `
-<header><div class="kap">${marka()}<nav>${Object.entries(A.menu).filter(([a]) => B[menuHedef[a]]).map(([a, y]) => `<a href="#${menuHedef[a]}">${a === "destek" ? postaSimgesi() : ""}${k(y)}</a>`).join("")}</nav><div class="sosyal">${A.genel.instagram ? `<a href="https://www.instagram.com/${encodeURIComponent(A.genel.instagram)}" target="_blank" rel="noopener" title="@${k(A.genel.instagram)}">${instaSimgesi()}Instagram</a>` : ""}<a href="mailto:${k(A.genel.eposta)}" title="${k(A.genel.eposta)}">${postaSimgesi()}E-posta</a></div>${dugme("İndir", A.genel.magazaLinki)}</div></header>
+<header><div class="kap">${marka()}<nav>${Object.entries(A.menu).filter(([a]) => B[menuHedef[a]]).map(([a, y]) => `<a href="${a === "yenilikler" ? "yenilikler.html" : "#" + menuHedef[a]}"${a === "yenilikler" ? ' target="_blank" rel="noopener"' : ""}>${a === "destek" ? postaSimgesi() : ""}${k(y)}</a>`).join("")}</nav><div class="sosyal">${A.genel.instagram ? `<a href="https://www.instagram.com/${encodeURIComponent(A.genel.instagram)}" target="_blank" rel="noopener" title="@${k(A.genel.instagram)}">${instaSimgesi()}Instagram</a>` : ""}<a href="mailto:${k(A.genel.eposta)}" title="${k(A.genel.eposta)}">${postaSimgesi()}E-posta</a></div>${dugme("İndir", A.genel.magazaLinki)}</div></header>
 <main>
 ${bolum("giris", `<div class="iki"><div><h1>${k(A.giris.baslik)}<span>${k(A.giris.baslikVurgu)}</span></h1><p style="margin-top:20px">${k(A.giris.metin)}</p>
   <div class="sira">${dugme(A.genel.indirButonu, A.genel.magazaLinki)}${B.planlar ? `<a class="btn ikinci" href="#planlar">${k(A.giris.ikinciButon)}</a>` : ""}</div>
   <div class="sira">${A.giris.etiketler.map(e => `<span class="hap">${k(e)}</span>`).join("")}</div></div><div id="vitrin">${sahne(false)}<div class="kucukler">${sahneler.map((o, i) => `<button type="button" data-vitrin="${i}" aria-label="Sahne ${i + 1}" style="background-image:${k(resimYolu(o.resim))}"></button>`).join("")}</div></div></div>`)}
+${bolum("dublaj", `<span class="rozet">${k(A.dublaj?.rozet)}</span><h2 style="margin-top:14px">${k(A.dublaj?.baslik)}</h2><p>${k(A.dublaj?.metin)}</p><div class="dalga" aria-hidden="true">${Array.from({length:40},(_, n) => `<i style="animation-delay:-${(n*7%13)/10}s"></i>`).join("")}</div>${kartlar(A.dublaj?.liste || [])}${B.uygulama !== false ? `<div class="sira"><button type="button" class="btn" id="dublajGit">${k(A.dublaj?.buton)}</button></div>` : ""}`, "bant")}
 ${bolum("kullanim", `<h2>${k(A.kullanim?.baslik)}</h2>${kartlar(A.kullanim?.liste || [])}`)}
 ${bolum("adimlar", `<h2>${k(A.adimlar.baslik)}</h2>${kartlar(A.adimlar.liste, true)}`)}
 ${bolum("kilavuz", `<h2>${k(A.kilavuz?.baslik)}</h2><ol class="kilavuz">${(A.kilavuz?.liste || []).map(x => `<li><b>${k(x.baslik)}</b><span>${k(x.metin)}</span></li>`).join("")}</ol>`)}
@@ -87,5 +88,9 @@ if (intro) {
   document.getElementById("introSes").onclick = () => { intro.muted = false; intro.currentTime = 0; intro.play(); };
 }
 
+document.getElementById("dublajGit")?.addEventListener("click", () => {
+  document.querySelector('.sekmeler [data-sayfa="3"]')?.click();
+  document.getElementById("turAlani")?.scrollIntoView({ behavior: "smooth" });
+});
 for (const dosya of ["stiller.js", "turlar.js", "tur.js"]) { const betik = document.createElement("script"); betik.src = dosya; betik.async = false; document.body.append(betik); }
 if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

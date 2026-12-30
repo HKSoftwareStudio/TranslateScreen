@@ -1,5 +1,5 @@
 /* Site yönetimi: ayarlar.js ve yasal.js dosyalarını GitHub deposundan okur, formla düzenletir, kaydedince depoya yazar.
-   Cloudflare Pages depoyu izlediği için site birkaç dakikada güncellenir. Sunucu yok; erişim anahtarı yalnızca bu tarayıcıda saklanır. */
+   GitHub Pages depoyu izlediği için site birkaç dakikada güncellenir. Sunucu yok; erişim anahtarı yalnızca bu tarayıcıda saklanır. */
 (function () {
   const LS = "ts_yonetim", $ = id => document.getElementById(id);
   const AD = {
@@ -15,7 +15,8 @@
     satisSekli: "Satış şekli (magaza, web, sunucu)", magazaNotu: "Store notu", webNotu: "Web notu", paketler: "Paketler", maddeler: "Maddeler", goster: "Göster", ad: "Ad", fiyat: "Fiyat",
     donem: "Dönem", eskiFiyat: "Eski (üstü çizili) fiyat", link: "Link (https://...)", oneCikan: "Öne çıkar", aciklama: "Açıklama", odemeLinki: "Ödeme linki", magazaUrunKimligi: "Store ürün kimliği",
     id: "Kimlik", grup: "Grup", paket: "Hangi paketten itibaren", sunucuAdresi: "Sunucu adresi", urunKodu: "Ürün kodu", odemeYolu: "Ödeme isteği yolu", soru: "Soru", cevap: "Cevap",
-    taslak: "Taslak uyarısı göster", cloudflareKodu: "Cloudflare Web Analytics kodu (boşsa kapalı)", buton_: ""
+    taslak: "Taslak uyarısı göster", cloudflareKodu: "Cloudflare Web Analytics kodu (boşsa kapalı)", buton_: "", yenilikler: "Yenilikler (sürüm notları)", surum: "Sürüm no", tur: "Güncelleme türü (Major / Minor / Patch / Yayın)", store: "Microsoft Store'da yayınlandı",
+    yakinda: "Yakında gelecek sürüm", ilkKac: "Başta kaç sürüm görünsün", tumunuGoster: "'Tümünü göster' düğme yazısı", azGoster: "'Daha az göster' düğme yazısı", analiz: "İstatistik", siteUrl: "Sitenin adresi (GitHub Pages linkiniz)", basvuru: "Lisans başvuru sayfası (gizli)", altBaslik: "Alt başlık", youtubeLinki: "YouTube kanal linki", apiAdresi: "Başvuru sistemi adresi (Apps Script …/exec)", bagliDegilMesaji: "Sistem bağlı değilken yazı", instagramNotu: "Instagram ünlem notu", youtubeNotu: "YouTube ünlem notu", basariMesaji: "Başvuru sonrası görünen mesaj"
   };
   const RESIM = /^(logo|resim|instagramLogo)$/;
   const el = (t, o = {}, ...c) => { const e = Object.assign(document.createElement(t), o); e.append(...c); return e; };
@@ -124,6 +125,8 @@
         if (v.length > 1) b("Sil", () => confirm("Bu satır silinsin mi?") ? void v.splice(i, 1) : false, "tehlike");
         hedef.append(arac);
       });
+      const bos = (x, a) => typeof x === "string" ? (a === "tur" ? x : "") : typeof x === "boolean" ? false : Array.isArray(x) ? x.map(y => bos(y)) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([n, y]) => [n, bos(y, n)])) : x;
+      ic.append(el("button", { type: "button", className: "ikinci", textContent: "+ Yeni kayıt (en üste, boş)", onclick: () => { if (!v.length) return; v.unshift(bos(v[0])); isle(kaynak); ciz(); } }), " ");
       ic.append(el("button", { type: "button", className: "ikinci", textContent: "+ Ekle (sonuncuyu kopyalar)", onclick: () => { v.push(kopya(v.length ? v[v.length - 1] : "")); isle(kaynak); ciz(); } }));
     };
     ciz();
@@ -141,7 +144,7 @@
       if (v !== null && typeof v === "object" && !Array.isArray(v)) Object.keys(v).forEach(n => dugum(v, n, (s.id === "yasal" ? v[n].baslik : AD[n]) || n, s.kaynak, kutu, false));
       else dugum(s.nesne, s.id, s.ad, s.kaynak, kutu, true);
     };
-    S.forEach(s => bar.append(el("button", { type: "button", textContent: s.ad, "data-id": s.id, onclick: () => goster(s) })));
+    S.forEach(s => { const d = el("button", { type: "button", textContent: s.ad, onclick: () => goster(s) }); d.dataset.id = s.id; bar.append(d); });
     const alt = el("div", { className: "alt" },
       el("button", { id: "kaydet", type: "button", textContent: "Kaydet ve yayınla", disabled: true, onclick: kaydet }),
       el("button", { type: "button", className: "ikinci", textContent: "Önizle", onclick: () => { try { localStorage.setItem("ts_onizleme", JSON.stringify(veri.ayar.nesne)); window.open("../index.html?onizleme"); } catch (e) { mesaj("Önizleme açılamadı.", "hata"); } } }),
@@ -159,7 +162,7 @@
         const r = await api(dosya, { method: "PUT", body: JSON.stringify({ message: "Panelden güncelleme: " + dosya, branch: cfg.dal, sha: d.sha, content: textToB64(dosyaMetni(d)) }) });
         d.sha = r.content.sha; d.metin = dosyaMetni(d); kirli[anahtar] = false;
       }
-      b.textContent = "Kaydedildi"; mesaj("Kaydedildi. Cloudflare Pages siteyi birkaç dakika içinde günceller.");
+      b.textContent = "Kaydedildi"; mesaj("Kaydedildi. Site birkaç dakika içinde güncellenir.");
     } catch (e) { b.disabled = false; b.textContent = "Kaydet ve yayınla"; mesaj(e.message + (e.durum === 409 ? "" : " Değişiklikleriniz sayfada duruyor, tekrar deneyebilirsiniz."), "hata"); }
   }
 
